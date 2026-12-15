@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-pregel
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.pregeltriagenetwork.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-pregel")
+  (:iri-base "https://itonami.cloud/ns/pregel-triage-network#")
+
+  (class :pregel-triage-network/PregelGraph
+    (:extends [:kotoba/Resource])
+    (:implements [:pregel-triage-network/DomainGovernedArtifact])
+    (:primary-key :pregel-triage-network/graphId)
+    (:required [:pregel-triage-network/graphId :pregel-triage-network/graphName :pregel-triage-network/vertexCount :pregel-triage-network/edgeCount :pregel-triage-network/isActive :pregel-triage-network/lastModified :pregel-triage-network/nodeId])
+    (:invariant "A PregelGraph must have vertexCount > 0 and edgeCount >= 0 before being marked isActive.")
+    (:meaning "Ensures structural integrity of Pregel graph definitions before activation."))
+
+  (class :pregel-triage-network/ProjectorLifecycle
+    (:extends [:kotoba/Resource])
+    (:implements [:pregel-triage-network/DomainGovernedArtifact])
+    (:primary-key :pregel-triage-network/lifecycleId)
+    (:required [:pregel-triage-network/lifecycleId :pregel-triage-network/projectorName :pregel-triage-network/lifecycleState :pregel-triage-network/checkpointInterval :pregel-triage-network/lastCheckpoint :pregel-triage-network/isHealthy :pregel-triage-network/graphId])
+    (:invariant "ProjectorLifecycle transitions must follow the order: initialized -> running -> paused -> completed, with failed reachable from any non-term")
+    (:meaning "Enforces valid state transitions for projector lifecycle management."))
+
+  (class :pregel-triage-network/TriageSession
+    (:extends [:kotoba/Resource])
+    (:implements [:pregel-triage-network/DomainGovernedArtifact])
+    (:primary-key :pregel-triage-network/sessionId)
+    (:required [:pregel-triage-network/sessionId :pregel-triage-network/operatorId :pregel-triage-network/sessionStatus :pregel-triage-network/itemsReviewed :pregel-triage-network/startedAt :pregel-triage-network/resolvedAt :pregel-triage-network/projectionId])
+    (:invariant "TriageSession.sessionStatus can only be modified by the operator matching operatorId.")
+    (:meaning "Guarantees that only the assigned operator can modify triage session state."))
+
+  (class :pregel-triage-network/MurakumoNode
+    (:extends [:kotoba/Resource])
+    (:implements [:pregel-triage-network/DomainGovernedArtifact])
+    (:primary-key :pregel-triage-network/nodeId)
+    (:required [:pregel-triage-network/nodeId :pregel-triage-network/nodeName :pregel-triage-network/cpuCapacity :pregel-triage-network/memoryCapacityMb :pregel-triage-network/isOnline :pregel-triage-network/lastHeartbeat])
+    (:invariant "A MurakumoNode with isOnline=false and lastHeartbeat older than 60 seconds must be excluded from graph execution assignment.")
+    (:meaning "Monitors node availability and prevents assignment to offline nodes."))
+
+  (class :pregel-triage-network/WasmPublication
+    (:extends [:kotoba/Resource])
+    (:implements [:pregel-triage-network/DomainGovernedArtifact])
+    (:primary-key :pregel-triage-network/publicationId)
+    (:required [:pregel-triage-network/publicationId :pregel-triage-network/artifactName :pregel-triage-network/version :pregel-triage-network/provenanceHash :pregel-triage-network/isPublished :pregel-triage-network/publishedAt])
+    (:invariant "WasmPublication.isPublished must be false until provenanceHash is non-empty and matches the artifact content hash.")
+    (:meaning "Ensures cryptographic provenance integrity for published WASM artifacts."))
+
+  (class :pregel-triage-network/GraphProjection
+    (:extends [:kotoba/Resource])
+    (:implements [:pregel-triage-network/DomainGovernedArtifact])
+    (:primary-key :pregel-triage-network/projectionId)
+    (:required [:pregel-triage-network/projectionId :pregel-triage-network/projectionName :pregel-triage-network/recordCount :pregel-triage-network/stalenessSeconds :pregel-triage-network/isStale :pregel-triage-network/lastUpdated :pregel-triage-network/lifecycleId :pregel-triage-network/publicationId])
+    (:invariant "GraphProjection.isStale must be true when stalenessSeconds exceeds the configured threshold for the associated PregelGraph.")
+    (:meaning "Detects and flags stale projections to prevent triage on outdated data."))
+
+  (relation :pregel-triage-network/graphHasProjector
+    (:from :pregel-triage-network/PregelGraph)
+    (:to :pregel-triage-network/ProjectorLifecycle)
+    (:foreign-key :pregel-triage-network/graphId))
+
+  (relation :pregel-triage-network/projectorProducesProjection
+    (:from :pregel-triage-network/ProjectorLifecycle)
+    (:to :pregel-triage-network/GraphProjection)
+    (:foreign-key :pregel-triage-network/lifecycleId))
+
+  (relation :pregel-triage-network/projectionFeedsTriage
+    (:from :pregel-triage-network/GraphProjection)
+    (:to :pregel-triage-network/TriageSession)
+    (:foreign-key :pregel-triage-network/projectionId))
+
+  (relation :pregel-triage-network/nodeExecutesGraph
+    (:from :pregel-triage-network/MurakumoNode)
+    (:to :pregel-triage-network/PregelGraph)
+    (:foreign-key :pregel-triage-network/nodeId))
+
+  (relation :pregel-triage-network/publicationBacksProjection
+    (:from :pregel-triage-network/WasmPublication)
+    (:to :pregel-triage-network/GraphProjection)
+    (:foreign-key :pregel-triage-network/publicationId))
+
+  (action :pregel-triage-network/activate-pregel-graph
+    (:target :pregel-triage-network/PregelGraph)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a Pregel graph for distributed computation across the Murakumo network."))
+
+  (action :pregel-triage-network/advance-projector-lifecycle
+    (:target :pregel-triage-network/ProjectorLifecycle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the projector lifecycle to the next state (e.g., from initialized to running)."))
+
+  (action :pregel-triage-network/open-triage-session
+    (:target :pregel-triage-network/TriageSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new human-in-the-loop triage session for reviewing graph computation results."))
+
+  (action :pregel-triage-network/register-murakumo-node
+    (:target :pregel-triage-network/MurakumoNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new compute node into the Murakumo distributed network."))
+
+  (action :pregel-triage-network/publish-wasm-artifact
+    (:target :pregel-triage-network/WasmPublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a compiled WebAssembly module to the artifact registry with provenance tracking."))
+
+  (action :pregel-triage-network/refresh-graph-projection
+    (:target :pregel-triage-network/GraphProjection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a refresh of the graph projection to incorporate the latest Pregel computation state."))
+
+)
