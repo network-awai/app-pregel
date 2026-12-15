@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-pregel-v1",
+  "ontologyApiName": "networkAwaiAppPregel",
+  "ontologySha256": "d06e7b1ddbb8b51a54be9e9b266e1c8fa16d7af57dd807d9de6418949cfdb801",
+  "ontologyMetadataSha256": "b3b1b860fe756a6dc5ceac5626a29e3ec5faefe28cf38fbc64bf6f211725e983",
+  "sdkTreeSha256": "2461e3ffae2c647a75693d339c2b7fa576bc7445391b038d1147985b52f1e1d0",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a1bd4eff68f3e2946462b06e17fdbae5b3016b7a2f5d253e3737fa6a4a934ae1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "28e802b14772b964917eab2a874c54e784e92ee60a615ac252a6b747e628354b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7a239a2677c422a2a9ab9cd22dc7c9d994b19bbb19858f6eaf3c649594aed2ab"
+    },
+    {
+      "path": "sdk/ontology/actions/activatePregelGraph.ts",
+      "sha256": "f51c8e9c7aa5820a3c5116040cde98a50d6fb3afa04bccada11bd9fad59bc5da"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceProjectorLifecycle.ts",
+      "sha256": "9565d1a3f09749850f609c9b638c7b90180aaa51b93af6c511aaea341172c4ae"
+    },
+    {
+      "path": "sdk/ontology/actions/openTriageSession.ts",
+      "sha256": "ed6deb18f5c4fbaadcd8221ac7bab81386b5fa4729256a5e4d8ef942b1f07718"
+    },
+    {
+      "path": "sdk/ontology/actions/publishWasmArtifact.ts",
+      "sha256": "6c3940914ce467bcbb12eef458d1fe8e342e332616825092dfaf5eb3989af994"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshGraphProjection.ts",
+      "sha256": "24db126c3e48bce1a8b8c7eae8c2a0b6eb0d75f66db339039ea6ea15caf36a62"
+    },
+    {
+      "path": "sdk/ontology/actions/registerMurakumoNode.ts",
+      "sha256": "5128ca00b494a82d7e2be47d0a9407edaad3ae5be214b2d11a358ae66510381f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "929df49862c48c6c82a6d7f3b21decabf6c7f7c7b160f22a2ba8d30fa15deb69"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "024ed7af26fac9b5e1cffd6381664658660d42330338fbad499b3d0417df556f"
+    },
+    {
+      "path": "sdk/ontology/objects/GraphProjection.ts",
+      "sha256": "dc33d9465fa63b7a5d8d9a1bb70f7d25b80c94a691c54851e8210914a981582e"
+    },
+    {
+      "path": "sdk/ontology/objects/MurakumoNode.ts",
+      "sha256": "cdfced59be1fb9a72eced6edf5dcf72563375da197e8b0891d2d03bbdbc16044"
+    },
+    {
+      "path": "sdk/ontology/objects/PregelGraph.ts",
+      "sha256": "b1745deb1301d37d5c90caca3c699ef160e72a306ca6624e56643d1f4ef4c9f0"
+    },
+    {
+      "path": "sdk/ontology/objects/ProjectorLifecycle.ts",
+      "sha256": "e675fbafdeef6e635c1ee993a6860d394a09df4de3a9d07771fe348f0f62fb96"
+    },
+    {
+      "path": "sdk/ontology/objects/TriageSession.ts",
+      "sha256": "29dd0279ba8118f605828095950692ad17ece5c51a44a4d435a39d0f59f0eba7"
+    },
+    {
+      "path": "sdk/ontology/objects/WasmPublication.ts",
+      "sha256": "2e2c31d9f9de7c72529fbf7d83fa81b228e59f63258e38f12c2fbec4fddb0ef0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
