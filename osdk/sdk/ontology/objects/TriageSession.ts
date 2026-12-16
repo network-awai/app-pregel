@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GraphProjection } from './GraphProjection.js';
+import type { PregelGraph } from './PregelGraph.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,33 @@ import type {
 
 export namespace TriageSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'itemsReviewed'
+    | 'ontologyVerificationState'
+    | 'openedAt'
     | 'operatorId'
-    | 'projectionId'
-    | 'resolvedAt'
+    | 'repositoryAnchorId'
+    | 'resolutionDigest'
     | 'sessionId'
     | 'sessionStatus'
-    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceProjection: $SingleLinkAccessor<GraphProjection>;
+    readonly reviewedGraphs: PregelGraph.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,21 +77,33 @@ export namespace TriageSession {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OpenedAt'
+     */
+    readonly openedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OperatorId'
      */
     readonly operatorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProjectionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly projectionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedAt'
+     *   display name: 'ResolutionDigest'
      */
-    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    readonly resolutionDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,12 +116,6 @@ export namespace TriageSession {
      *   display name: 'SessionStatus'
      */
     readonly sessionStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StartedAt'
-     */
-    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface TriageSession extends $ObjectTypeDefinition {
     strictProps: TriageSession.StrictProps;
     requiredProps: 'sessionId';
     apiName: 'TriageSession';
-    description: 'A human-in-the-loop triage session where operators review and adjudicate graph computation results.';
+    description: 'A human-in-the-loop triage session where an operator reviews and adjudicates graph computation results.';
     displayName: 'Triage Session';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface TriageSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceProjection: $ObjectMetadata.Link<GraphProjection, false>;
+      reviewedGraphs: $ObjectMetadata.Link<PregelGraph, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'sessionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,21 +218,33 @@ export interface TriageSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OpenedAt'
+       */
+      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OperatorId'
        */
       operatorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProjectionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      projectionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedAt'
+       *   display name: 'ResolutionDigest'
        */
-      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      resolutionDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,12 +257,6 @@ export interface TriageSession extends $ObjectTypeDefinition {
        *   display name: 'SessionStatus'
        */
       sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StartedAt'
-       */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

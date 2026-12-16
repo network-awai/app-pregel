@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProjectorLifecycle } from './ProjectorLifecycle.js';
 import type { MurakumoNode } from './MurakumoNode.js';
+import type { TriageSession } from './TriageSession.js';
+import type { WasmPublication } from './WasmPublication.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +21,44 @@ import type {
 
 export namespace PregelGraph {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'edgeCount'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'graphId'
     | 'graphName'
     | 'isActive'
-    | 'lastModified'
-    | 'nodeId'
+    | 'lastActivatedAt'
+    | 'ontologyVerificationState'
+    | 'publicationId'
+    | 'repositoryAnchorId'
+    | 'sessionId'
+    | 'stageCount'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vertexCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly executingNode: $SingleLinkAccessor<MurakumoNode>;
-    readonly projectorLifecycles: ProjectorLifecycle.ObjectSet;
+    readonly assignedNodes: MurakumoNode.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourcePublication: $SingleLinkAccessor<WasmPublication>;
+    readonly triageSessions: $SingleLinkAccessor<TriageSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EdgeCount'
+     *   display name: 'CreatedAt'
      */
-    readonly edgeCount: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +98,39 @@ export namespace PregelGraph {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'LastActivatedAt'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly lastActivatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nodeId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationId'
+     */
+    readonly publicationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionId'
+     */
+    readonly sessionId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StageCount'
+     */
+    readonly stageCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -110,12 +143,6 @@ export namespace PregelGraph {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VertexCount'
-     */
-    readonly vertexCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +173,7 @@ export interface PregelGraph extends $ObjectTypeDefinition {
     strictProps: PregelGraph.StrictProps;
     requiredProps: 'graphId';
     apiName: 'PregelGraph';
-    description: 'A Pregel computation graph definition used for distributed vertex-synchronous processing across the network.';
+    description: 'A directed acyclic graph of computation stages orchestrated via the Pregel model, backed by lg_pregel graph definitions.';
     displayName: 'Pregel Graph';
     icon: {
       type: 'blueprint';
@@ -155,14 +182,17 @@ export interface PregelGraph extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      executingNode: $ObjectMetadata.Link<MurakumoNode, false>;
-      projectorLifecycles: $ObjectMetadata.Link<ProjectorLifecycle, true>;
+      assignedNodes: $ObjectMetadata.Link<MurakumoNode, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourcePublication: $ObjectMetadata.Link<WasmPublication, false>;
+      triageSessions: $ObjectMetadata.Link<TriageSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'graphId';
@@ -171,15 +201,15 @@ export interface PregelGraph extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EdgeCount'
+       *   display name: 'CreatedAt'
        */
-      edgeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +249,39 @@ export interface PregelGraph extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'LastActivatedAt'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastActivatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeId'
+       *   display name: 'OntologyVerificationState'
        */
-      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationId'
+       */
+      publicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionId'
+       */
+      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StageCount'
+       */
+      stageCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,12 +294,6 @@ export interface PregelGraph extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VertexCount'
-       */
-      vertexCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.PregelGraph';
     status: 'ACTIVE';

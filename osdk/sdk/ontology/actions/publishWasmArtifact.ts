@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishWasmArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactName: {
-      displayName: 'ArtifactName';
+    artifactDigest: {
+      displayName: 'ArtifactDigest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -44,13 +50,13 @@ export namespace publishWasmArtifact {
     isPublished: {
       displayName: 'IsPublished';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    provenanceHash: {
-      displayName: 'ProvenanceHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     publicationId: {
@@ -65,6 +71,18 @@ export namespace publishWasmArtifact {
       nullable: true;
       type: 'timestamp';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceCommit: {
+      displayName: 'SourceCommit';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -77,19 +95,15 @@ export namespace publishWasmArtifact {
       nullable: false;
       type: 'string';
     };
-    version: {
-      displayName: 'Version';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Publishes a compiled WebAssembly module to the artifact registry with provenance tracking.
+   * Publishes a compiled WebAssembly artifact to the registry with provenance and validation digest binding.
    */
   export interface Params {
-    readonly artifactName: ActionParam.PrimitiveType<'string'>;
+    readonly artifactDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,25 +113,27 @@ export namespace publishWasmArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly provenanceHash: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publicationId: ActionParam.PrimitiveType<'string'>;
 
     readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceCommit: ActionParam.PrimitiveType<'string'>;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly version: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a compiled WebAssembly module to the artifact registry with provenance tracking.
+     * Publishes a compiled WebAssembly artifact to the registry with provenance and validation digest binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishWasmArtifact.Params,
@@ -132,29 +148,31 @@ export namespace publishWasmArtifact {
 }
 
 /**
- * Publishes a compiled WebAssembly module to the artifact registry with provenance tracking.
+ * Publishes a compiled WebAssembly artifact to the registry with provenance and validation digest binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactName
+ * @param {ActionParam.PrimitiveType<"string">} artifactDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} provenanceHash
+ * @param {ActionParam.PrimitiveType<"boolean">} isPublished
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} publicationId
  * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceCommit
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} version
  */
 export interface publishWasmArtifact extends ActionDefinition<publishWasmArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishWasmArtifact';
-    description: 'Publishes a compiled WebAssembly module to the artifact registry with provenance tracking.';
+    description: 'Publishes a compiled WebAssembly artifact to the registry with provenance and validation digest binding.';
     displayName: 'Publish WASM Artifact';
     modifiedEntities: {
       WasmPublication: {

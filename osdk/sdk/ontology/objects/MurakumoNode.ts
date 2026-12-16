@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PregelGraph } from './PregelGraph.js';
+import type { ProjectorLifecycle } from './ProjectorLifecycle.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,40 @@ import type {
 
 export namespace MurakumoNode {
   export type PropertyKeys =
-    | 'cpuCapacity'
+    | 'canonicalTargetId'
+    | 'capacityScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'graphId'
     | 'isOnline'
-    | 'lastHeartbeat'
-    | 'memoryCapacityMb'
     | 'nodeId'
     | 'nodeName'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly executedGraphs: PregelGraph.ObjectSet;
+    readonly hostingGraphs: $SingleLinkAccessor<PregelGraph>;
+    readonly runningProjectors: ProjectorLifecycle.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CpuCapacity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cpuCapacity: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityScore'
+     */
+    readonly capacityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +79,15 @@ export namespace MurakumoNode {
     /**
      *   property status: active
      *
+     *   display name: 'GraphId'
+     */
+    readonly graphId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsOnline'
      */
     readonly isOnline: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastHeartbeat'
-     */
-    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MemoryCapacityMb'
-     */
-    readonly memoryCapacityMb: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +100,24 @@ export namespace MurakumoNode {
      *   display name: 'NodeName'
      */
     readonly nodeName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface MurakumoNode extends $ObjectTypeDefinition {
     strictProps: MurakumoNode.StrictProps;
     requiredProps: 'nodeId';
     apiName: 'MurakumoNode';
-    description: 'A compute node in the Murakumo distributed network that executes Pregel graph partitions.';
+    description: 'A compute node registered in the Murakumo cluster that executes Pregel supersteps and projector operations.';
     displayName: 'Murakumo Node';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface MurakumoNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      executedGraphs: $ObjectMetadata.Link<PregelGraph, true>;
+      hostingGraphs: $ObjectMetadata.Link<PregelGraph, false>;
+      runningProjectors: $ObjectMetadata.Link<ProjectorLifecycle, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'nodeId';
@@ -161,9 +185,15 @@ export interface MurakumoNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CpuCapacity'
+       *   display name: 'CanonicalTargetId'
        */
-      cpuCapacity: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityScore'
+       */
+      capacityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +221,15 @@ export interface MurakumoNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GraphId'
+       */
+      graphId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsOnline'
        */
       isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastHeartbeat'
-       */
-      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MemoryCapacityMb'
-       */
-      memoryCapacityMb: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +242,24 @@ export interface MurakumoNode extends $ObjectTypeDefinition {
        *   display name: 'NodeName'
        */
       nodeName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

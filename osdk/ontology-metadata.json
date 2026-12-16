@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-pregel-graph": {
       "apiName": "activate-pregel-graph",
-      "description": "Activates a Pregel graph for distributed computation across the Murakumo network.",
+      "description": "Activates a Pregel graph, transitioning it to an active state and scheduling superstep execution across assigned Murakumo nodes.",
       "displayName": "Activate Pregel Graph",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "edgeCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EdgeCount",
           "required": true,
           "typeClasses": []
         },
@@ -124,16 +124,219 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "lastModified": {
+        "lastActivatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModified",
+          "displayName": "LastActivatedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stageCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "StageCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.activate-pregel-graph",
+      "status": "ACTIVE"
+    },
+    "advance-projector-lifecycle": {
+      "apiName": "advance-projector-lifecycle",
+      "description": "Transitions the projector lifecycle to the next phase (INITIALIZING → RUNNING → PAUSED → DRAINING → TERMINATED).",
+      "displayName": "Advance Projector Lifecycle",
+      "operations": [
+        {
+          "objectTypeApiName": "ProjectorLifecycle",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkpointInterval": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CheckpointInterval",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "currentPhase": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrentPhase",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "lastPhaseChangeAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastPhaseChangeAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "lifecycleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LifecycleId",
+          "required": true,
           "typeClasses": []
         },
         "nodeId": {
@@ -142,6 +345,33 @@
           },
           "description": "",
           "displayName": "NodeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "projectorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProjectorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -162,37 +392,619 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "vertexCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "VertexCount",
-          "required": true,
-          "typeClasses": []
         }
       },
-      "rid": "ri.action.activate-pregel-graph",
+      "rid": "ri.action.advance-projector-lifecycle",
       "status": "ACTIVE"
     },
-    "advance-projector-lifecycle": {
-      "apiName": "advance-projector-lifecycle",
-      "description": "Transitions the projector lifecycle to the next state (e.g., from initialized to running).",
-      "displayName": "Advance Projector Lifecycle",
+    "open-triage-session": {
+      "apiName": "open-triage-session",
+      "description": "Opens a new human-in-the-loop triage session for reviewing graph computation results.",
+      "displayName": "Open Triage Session",
       "operations": [
         {
-          "objectTypeApiName": "ProjectorLifecycle",
+          "objectTypeApiName": "TriageSession",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "checkpointInterval": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "itemsReviewed": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "CheckpointInterval",
+          "displayName": "ItemsReviewed",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "openedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OpenedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "operatorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperatorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolutionDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResolutionDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.open-triage-session",
+      "status": "ACTIVE"
+    },
+    "publish-wasm-artifact": {
+      "apiName": "publish-wasm-artifact",
+      "description": "Publishes a compiled WebAssembly artifact to the registry with provenance and validation digest binding.",
+      "displayName": "Publish WASM Artifact",
+      "operations": [
+        {
+          "objectTypeApiName": "WasmPublication",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "artifactDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isPublished": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPublished",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceCommit": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceCommit",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.publish-wasm-artifact",
+      "status": "ACTIVE"
+    },
+    "refresh-graph-projection": {
+      "apiName": "refresh-graph-projection",
+      "description": "Triggers a refresh of the graph projection from the latest projector lifecycle output, updating record counts and staleness scores.",
+      "displayName": "Refresh Graph Projection",
+      "operations": [
+        {
+          "objectTypeApiName": "GraphProjection",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastRefreshedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastRefreshedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "lifecycleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LifecycleId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "projectionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProjectionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "projectionName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProjectionName",
+          "required": true,
+          "typeClasses": []
+        },
+        "recordCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RecordCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stalenessScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StalenessScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.refresh-graph-projection",
+      "status": "ACTIVE"
+    },
+    "register-murakumo-node": {
+      "apiName": "register-murakumo-node",
+      "description": "Registers a new compute node in the Murakumo cluster with capacity scoring and egress posture configuration.",
+      "displayName": "Register Murakumo Node",
+      "operations": [
+        {
+          "objectTypeApiName": "MurakumoNode",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CapacityScore",
           "required": true,
           "typeClasses": []
         },
@@ -285,725 +1097,12 @@
           "required": false,
           "typeClasses": []
         },
-        "isHealthy": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsHealthy",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastCheckpoint": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastCheckpoint",
-          "required": false,
-          "typeClasses": []
-        },
-        "lifecycleId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LifecycleId",
-          "required": true,
-          "typeClasses": []
-        },
-        "lifecycleState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LifecycleState",
-          "required": true,
-          "typeClasses": []
-        },
-        "projectorName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProjectorName",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.advance-projector-lifecycle",
-      "status": "ACTIVE"
-    },
-    "open-triage-session": {
-      "apiName": "open-triage-session",
-      "description": "Creates a new human-in-the-loop triage session for reviewing graph computation results.",
-      "displayName": "Open Triage Session",
-      "operations": [
-        {
-          "objectTypeApiName": "TriageSession",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "itemsReviewed": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ItemsReviewed",
-          "required": true,
-          "typeClasses": []
-        },
-        "operatorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OperatorId",
-          "required": true,
-          "typeClasses": []
-        },
-        "projectionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProjectionId",
-          "required": false,
-          "typeClasses": []
-        },
-        "resolvedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ResolvedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "sessionStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.open-triage-session",
-      "status": "ACTIVE"
-    },
-    "publish-wasm-artifact": {
-      "apiName": "publish-wasm-artifact",
-      "description": "Publishes a compiled WebAssembly module to the artifact registry with provenance tracking.",
-      "displayName": "Publish WASM Artifact",
-      "operations": [
-        {
-          "objectTypeApiName": "WasmPublication",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "artifactName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ArtifactName",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isPublished": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPublished",
-          "required": false,
-          "typeClasses": []
-        },
-        "provenanceHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProvenanceHash",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "publishedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PublishedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "version": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Version",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.publish-wasm-artifact",
-      "status": "ACTIVE"
-    },
-    "refresh-graph-projection": {
-      "apiName": "refresh-graph-projection",
-      "description": "Triggers a refresh of the graph projection to incorporate the latest Pregel computation state.",
-      "displayName": "Refresh Graph Projection",
-      "operations": [
-        {
-          "objectTypeApiName": "GraphProjection",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isStale": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsStale",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastUpdated": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastUpdated",
-          "required": false,
-          "typeClasses": []
-        },
-        "lifecycleId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LifecycleId",
-          "required": false,
-          "typeClasses": []
-        },
-        "projectionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProjectionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "projectionName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProjectionName",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationId",
-          "required": false,
-          "typeClasses": []
-        },
-        "recordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RecordCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "stalenessSeconds": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "StalenessSeconds",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.refresh-graph-projection",
-      "status": "ACTIVE"
-    },
-    "register-murakumo-node": {
-      "apiName": "register-murakumo-node",
-      "description": "Registers a new compute node into the Murakumo distributed network.",
-      "displayName": "Register Murakumo Node",
-      "operations": [
-        {
-          "objectTypeApiName": "MurakumoNode",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "cpuCapacity": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CpuCapacity",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
         "isOnline": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsOnline",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastHeartbeat": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastHeartbeat",
-          "required": false,
-          "typeClasses": []
-        },
-        "memoryCapacityMb": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MemoryCapacityMb",
           "required": true,
           "typeClasses": []
         },
@@ -1023,6 +1122,33 @@
           "description": "",
           "displayName": "NodeName",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1050,117 +1176,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-pregel under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "GraphProjection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,29 +1287,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceProjector",
+          "apiName": "drivingProjector",
           "cardinality": "ONE",
-          "displayName": "sourceProjector",
+          "displayName": "drivingProjector",
           "foreignKeyPropertyApiName": "lifecycleId",
-          "linkTypeRid": "ri.ProjectorLifecycle.projector-produces-projection.GraphProjection",
+          "linkTypeRid": "ri.ProjectorLifecycle.projector-drives-projection.GraphProjection",
           "objectTypeApiName": "ProjectorLifecycle",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "triageSessions",
-          "cardinality": "MANY",
-          "displayName": "triageSessions",
-          "linkTypeRid": "ri.GraphProjection.projection-feeds-triage.TriageSession",
-          "objectTypeApiName": "TriageSession",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "supportingPublication",
-          "cardinality": "ONE",
-          "displayName": "supportingPublication",
-          "foreignKeyPropertyApiName": "publicationId",
-          "linkTypeRid": "ri.WasmPublication.publication-backs-projection.GraphProjection",
-          "objectTypeApiName": "WasmPublication",
           "status": "ACTIVE"
         }
       ],
@@ -1199,7 +1300,7 @@
         "aliases": [],
         "apiName": "GraphProjection",
         "datasources": [],
-        "description": "A materialized projection of Pregel graph state used for triage and outlook analysis.",
+        "description": "A materialized projection of Pregel graph state, refreshed periodically from projector lifecycle output.",
         "displayName": "Graph Projection",
         "icon": {
           "color": "#2D72D2",
@@ -1209,6 +1310,18 @@
         "pluralDisplayName": "",
         "primaryKey": "projectionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GraphProjection.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1257,24 +1370,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isStale": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsStale",
-            "rid": "ri.GraphProjection.isStale",
+            "displayName": "IsActive",
+            "rid": "ri.GraphProjection.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastRefreshedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.GraphProjection.lastUpdated",
+            "displayName": "LastRefreshedAt",
+            "rid": "ri.GraphProjection.lastRefreshedAt",
             "status": {
               "type": "active"
             },
@@ -1287,6 +1400,18 @@
             },
             "displayName": "LifecycleId",
             "rid": "ri.GraphProjection.lifecycleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GraphProjection.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1317,18 +1442,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublicationId",
-            "rid": "ri.GraphProjection.publicationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "recordCount": {
             "dataType": {
               "type": "integer"
@@ -1341,12 +1454,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stalenessSeconds": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "StalenessSeconds",
-            "rid": "ri.GraphProjection.stalenessSeconds",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GraphProjection.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stalenessScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StalenessScore",
+            "rid": "ri.GraphProjection.stalenessScore",
             "status": {
               "type": "active"
             },
@@ -1387,7 +1512,7 @@
     "MurakumoNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1396,11 +1521,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "executedGraphs",
-          "cardinality": "MANY",
-          "displayName": "executedGraphs",
-          "linkTypeRid": "ri.MurakumoNode.node-executes-graph.PregelGraph",
+          "apiName": "hostingGraphs",
+          "cardinality": "ONE",
+          "displayName": "hostingGraphs",
+          "foreignKeyPropertyApiName": "graphId",
+          "linkTypeRid": "ri.PregelGraph.graph-has-murakumo-node.MurakumoNode",
           "objectTypeApiName": "PregelGraph",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "runningProjectors",
+          "cardinality": "MANY",
+          "displayName": "runningProjectors",
+          "linkTypeRid": "ri.MurakumoNode.murakumo-executes-projector.ProjectorLifecycle",
+          "objectTypeApiName": "ProjectorLifecycle",
           "status": "ACTIVE"
         }
       ],
@@ -1408,7 +1542,7 @@
         "aliases": [],
         "apiName": "MurakumoNode",
         "datasources": [],
-        "description": "A compute node in the Murakumo distributed network that executes Pregel graph partitions.",
+        "description": "A compute node registered in the Murakumo cluster that executes Pregel supersteps and projector operations.",
         "displayName": "Murakumo Node",
         "icon": {
           "color": "#2D72D2",
@@ -1418,12 +1552,24 @@
         "pluralDisplayName": "",
         "primaryKey": "nodeId",
         "properties": {
-          "cpuCapacity": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MurakumoNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CpuCapacity",
-            "rid": "ri.MurakumoNode.cpuCapacity",
+            "displayName": "CapacityScore",
+            "rid": "ri.MurakumoNode.capacityScore",
             "status": {
               "type": "active"
             },
@@ -1478,36 +1624,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "graphId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GraphId",
+            "rid": "ri.MurakumoNode.graphId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isOnline": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "IsOnline",
             "rid": "ri.MurakumoNode.isOnline",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastHeartbeat": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastHeartbeat",
-            "rid": "ri.MurakumoNode.lastHeartbeat",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "memoryCapacityMb": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MemoryCapacityMb",
-            "rid": "ri.MurakumoNode.memoryCapacityMb",
             "status": {
               "type": "active"
             },
@@ -1532,6 +1666,42 @@
             },
             "displayName": "NodeName",
             "rid": "ri.MurakumoNode.nodeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MurakumoNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.MurakumoNode.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MurakumoNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1572,7 +1742,7 @@
     "PregelGraph": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1581,20 +1751,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "projectorLifecycles",
+          "apiName": "assignedNodes",
           "cardinality": "MANY",
-          "displayName": "projectorLifecycles",
-          "linkTypeRid": "ri.PregelGraph.graph-has-projector.ProjectorLifecycle",
-          "objectTypeApiName": "ProjectorLifecycle",
+          "displayName": "assignedNodes",
+          "linkTypeRid": "ri.PregelGraph.graph-has-murakumo-node.MurakumoNode",
+          "objectTypeApiName": "MurakumoNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "executingNode",
+          "apiName": "triageSessions",
           "cardinality": "ONE",
-          "displayName": "executingNode",
-          "foreignKeyPropertyApiName": "nodeId",
-          "linkTypeRid": "ri.MurakumoNode.node-executes-graph.PregelGraph",
-          "objectTypeApiName": "MurakumoNode",
+          "displayName": "triageSessions",
+          "foreignKeyPropertyApiName": "sessionId",
+          "linkTypeRid": "ri.TriageSession.triage-reviews-graph.PregelGraph",
+          "objectTypeApiName": "TriageSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourcePublication",
+          "cardinality": "ONE",
+          "displayName": "sourcePublication",
+          "foreignKeyPropertyApiName": "publicationId",
+          "linkTypeRid": "ri.WasmPublication.publication-binds-artifact.PregelGraph",
+          "objectTypeApiName": "WasmPublication",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.pregel-awai-ontology-to-repository-anchor.PregelGraph",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.pregel-awai-ontology-to-canonical-parent.PregelGraph",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1602,7 +1799,7 @@
         "aliases": [],
         "apiName": "PregelGraph",
         "datasources": [],
-        "description": "A Pregel computation graph definition used for distributed vertex-synchronous processing across the network.",
+        "description": "A directed acyclic graph of computation stages orchestrated via the Pregel model, backed by lg_pregel graph definitions.",
         "displayName": "Pregel Graph",
         "icon": {
           "color": "#2D72D2",
@@ -1612,24 +1809,24 @@
         "pluralDisplayName": "",
         "primaryKey": "graphId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.PregelGraph.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PregelGraph.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "edgeCount": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "EdgeCount",
-            "rid": "ri.PregelGraph.edgeCount",
+            "displayName": "CreatedAt",
+            "rid": "ri.PregelGraph.createdAt",
             "status": {
               "type": "active"
             },
@@ -1708,24 +1905,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "lastActivatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModified",
-            "rid": "ri.PregelGraph.lastModified",
+            "displayName": "LastActivatedAt",
+            "rid": "ri.PregelGraph.lastActivatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeId",
-            "rid": "ri.PregelGraph.nodeId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PregelGraph.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationId",
+            "rid": "ri.PregelGraph.publicationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PregelGraph.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionId",
+            "rid": "ri.PregelGraph.sessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stageCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "StageCount",
+            "rid": "ri.PregelGraph.stageCount",
             "status": {
               "type": "active"
             },
@@ -1755,18 +2000,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "vertexCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "VertexCount",
-            "rid": "ri.PregelGraph.vertexCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PregelGraph",
@@ -1778,7 +2011,7 @@
     "ProjectorLifecycle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1787,20 +2020,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentGraph",
-          "cardinality": "ONE",
-          "displayName": "parentGraph",
-          "foreignKeyPropertyApiName": "graphId",
-          "linkTypeRid": "ri.PregelGraph.graph-has-projector.ProjectorLifecycle",
-          "objectTypeApiName": "PregelGraph",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "producedProjections",
           "cardinality": "MANY",
           "displayName": "producedProjections",
-          "linkTypeRid": "ri.ProjectorLifecycle.projector-produces-projection.GraphProjection",
+          "linkTypeRid": "ri.ProjectorLifecycle.projector-drives-projection.GraphProjection",
           "objectTypeApiName": "GraphProjection",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "executingNode",
+          "cardinality": "ONE",
+          "displayName": "executingNode",
+          "foreignKeyPropertyApiName": "nodeId",
+          "linkTypeRid": "ri.MurakumoNode.murakumo-executes-projector.ProjectorLifecycle",
+          "objectTypeApiName": "MurakumoNode",
           "status": "ACTIVE"
         }
       ],
@@ -1808,7 +2041,7 @@
         "aliases": [],
         "apiName": "ProjectorLifecycle",
         "datasources": [],
-        "description": "Tracks the lifecycle state of a projector that materializes Pregel graph state into queryable views.",
+        "description": "Tracks the lifecycle state of a projector that materializes graph state into queryable projections.",
         "displayName": "Projector Lifecycle",
         "icon": {
           "color": "#2D72D2",
@@ -1818,6 +2051,18 @@
         "pluralDisplayName": "",
         "primaryKey": "lifecycleId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProjectorLifecycle.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "checkpointInterval": {
             "dataType": {
               "type": "integer"
@@ -1836,6 +2081,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ProjectorLifecycle.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentPhase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrentPhase",
+            "rid": "ri.ProjectorLifecycle.currentPhase",
             "status": {
               "type": "active"
             },
@@ -1878,36 +2135,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "graphId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GraphId",
-            "rid": "ri.ProjectorLifecycle.graphId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isHealthy": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsHealthy",
-            "rid": "ri.ProjectorLifecycle.isHealthy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastCheckpoint": {
+          "lastPhaseChangeAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastCheckpoint",
-            "rid": "ri.ProjectorLifecycle.lastCheckpoint",
+            "displayName": "LastPhaseChangeAt",
+            "rid": "ri.ProjectorLifecycle.lastPhaseChangeAt",
             "status": {
               "type": "active"
             },
@@ -1926,12 +2159,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lifecycleState": {
+          "nodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LifecycleState",
-            "rid": "ri.ProjectorLifecycle.lifecycleState",
+            "displayName": "NodeId",
+            "rid": "ri.ProjectorLifecycle.nodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProjectorLifecycle.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1944,6 +2189,18 @@
             },
             "displayName": "ProjectorName",
             "rid": "ri.ProjectorLifecycle.projectorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProjectorLifecycle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1984,7 +2241,7 @@
     "TriageSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1993,12 +2250,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceProjection",
-          "cardinality": "ONE",
-          "displayName": "sourceProjection",
-          "foreignKeyPropertyApiName": "projectionId",
-          "linkTypeRid": "ri.GraphProjection.projection-feeds-triage.TriageSession",
-          "objectTypeApiName": "GraphProjection",
+          "apiName": "reviewedGraphs",
+          "cardinality": "MANY",
+          "displayName": "reviewedGraphs",
+          "linkTypeRid": "ri.TriageSession.triage-reviews-graph.PregelGraph",
+          "objectTypeApiName": "PregelGraph",
           "status": "ACTIVE"
         }
       ],
@@ -2006,7 +2262,7 @@
         "aliases": [],
         "apiName": "TriageSession",
         "datasources": [],
-        "description": "A human-in-the-loop triage session where operators review and adjudicate graph computation results.",
+        "description": "A human-in-the-loop triage session where an operator reviews and adjudicates graph computation results.",
         "displayName": "Triage Session",
         "icon": {
           "color": "#2D72D2",
@@ -2016,6 +2272,18 @@
         "pluralDisplayName": "",
         "primaryKey": "sessionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TriageSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2076,6 +2344,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TriageSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "openedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OpenedAt",
+            "rid": "ri.TriageSession.openedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "operatorId": {
             "dataType": {
               "type": "string"
@@ -2088,24 +2380,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "projectionId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProjectionId",
-            "rid": "ri.TriageSession.projectionId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TriageSession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolvedAt": {
+          "resolutionDigest": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ResolvedAt",
-            "rid": "ri.TriageSession.resolvedAt",
+            "displayName": "ResolutionDigest",
+            "rid": "ri.TriageSession.resolutionDigest",
             "status": {
               "type": "active"
             },
@@ -2130,18 +2422,6 @@
             },
             "displayName": "SessionStatus",
             "rid": "ri.TriageSession.sessionStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "StartedAt",
-            "rid": "ri.TriageSession.startedAt",
             "status": {
               "type": "active"
             },
@@ -2182,7 +2462,7 @@
     "WasmPublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2191,11 +2471,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "backsProjections",
+          "apiName": "compiledGraphs",
           "cardinality": "MANY",
-          "displayName": "backsProjections",
-          "linkTypeRid": "ri.WasmPublication.publication-backs-projection.GraphProjection",
-          "objectTypeApiName": "GraphProjection",
+          "displayName": "compiledGraphs",
+          "linkTypeRid": "ri.WasmPublication.publication-binds-artifact.PregelGraph",
+          "objectTypeApiName": "PregelGraph",
           "status": "ACTIVE"
         }
       ],
@@ -2203,7 +2483,7 @@
         "aliases": [],
         "apiName": "WasmPublication",
         "datasources": [],
-        "description": "A published WebAssembly module artifact used for Pregel HITL computation in the browser or edge runtime.",
+        "description": "A published WebAssembly artifact derived from Clojure source, with provenance and publication metadata.",
         "displayName": "WASM Publication",
         "icon": {
           "color": "#2D72D2",
@@ -2213,12 +2493,24 @@
         "pluralDisplayName": "",
         "primaryKey": "publicationId",
         "properties": {
-          "artifactName": {
+          "artifactDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactName",
-            "rid": "ri.WasmPublication.artifactName",
+            "displayName": "ArtifactDigest",
+            "rid": "ri.WasmPublication.artifactDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WasmPublication.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2285,12 +2577,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceHash",
-            "rid": "ri.WasmPublication.provenanceHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WasmPublication.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2321,6 +2613,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WasmPublication.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceCommit": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceCommit",
+            "rid": "ri.WasmPublication.sourceCommit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2344,18 +2660,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "version": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Version",
-            "rid": "ri.WasmPublication.version",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.WasmPublication",
@@ -2363,54 +2667,176 @@
         "titleProperty": "publicationId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "pregelAwaiOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "pregelAwaiOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.pregel-awai-ontology-to-repository-anchor.PregelGraph",
+          "objectTypeApiName": "PregelGraph",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "pregelAwaiOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "pregelAwaiOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.pregel-awai-ontology-to-canonical-parent.PregelGraph",
+          "objectTypeApiName": "PregelGraph",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppPregel",
-    "description": "Ontology for managing Pregel graph computation pipelines, projector lifecycles, and HITL triage workflows within the Murakumo distributed processing network.",
-    "displayName": "Pregel Triage Network",
+    "description": "Ontology for the Pregel HITL graph-compute pipeline with Murakumo node registration, projector lifecycle management, WASM artifact publication, and triage session governance.",
+    "displayName": "Pregel AWAI Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-pregel-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

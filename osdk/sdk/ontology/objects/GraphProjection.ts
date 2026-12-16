@@ -2,8 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProjectorLifecycle } from './ProjectorLifecycle.js';
-import type { TriageSession } from './TriageSession.js';
-import type { WasmPublication } from './WasmPublication.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,28 +17,34 @@ import type {
 
 export namespace GraphProjection {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isStale'
-    | 'lastUpdated'
+    | 'isActive'
+    | 'lastRefreshedAt'
     | 'lifecycleId'
+    | 'ontologyVerificationState'
     | 'projectionId'
     | 'projectionName'
-    | 'publicationId'
     | 'recordCount'
-    | 'stalenessSeconds'
+    | 'repositoryAnchorId'
+    | 'stalenessScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceProjector: $SingleLinkAccessor<ProjectorLifecycle>;
-    readonly supportingPublication: $SingleLinkAccessor<WasmPublication>;
-    readonly triageSessions: TriageSession.ObjectSet;
+    readonly drivingProjector: $SingleLinkAccessor<ProjectorLifecycle>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +72,27 @@ export namespace GraphProjection {
     /**
      *   property status: active
      *
-     *   display name: 'IsStale'
+     *   display name: 'IsActive'
      */
-    readonly isStale: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastRefreshedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastRefreshedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'LifecycleId'
      */
     readonly lifecycleId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,21 +108,21 @@ export namespace GraphProjection {
     /**
      *   property status: active
      *
-     *   display name: 'PublicationId'
-     */
-    readonly publicationId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'RecordCount'
      */
     readonly recordCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StalenessSeconds'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stalenessSeconds: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StalenessScore'
+     */
+    readonly stalenessScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -155,7 +165,7 @@ export interface GraphProjection extends $ObjectTypeDefinition {
     strictProps: GraphProjection.StrictProps;
     requiredProps: 'projectionId';
     apiName: 'GraphProjection';
-    description: 'A materialized projection of Pregel graph state used for triage and outlook analysis.';
+    description: 'A materialized projection of Pregel graph state, refreshed periodically from projector lifecycle output.';
     displayName: 'Graph Projection';
     icon: {
       type: 'blueprint';
@@ -164,20 +174,24 @@ export interface GraphProjection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceProjector: $ObjectMetadata.Link<ProjectorLifecycle, false>;
-      supportingPublication: $ObjectMetadata.Link<WasmPublication, false>;
-      triageSessions: $ObjectMetadata.Link<TriageSession, true>;
+      drivingProjector: $ObjectMetadata.Link<ProjectorLifecycle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'projectionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,21 +219,27 @@ export interface GraphProjection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsStale'
+       *   display name: 'IsActive'
        */
-      isStale: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastRefreshedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRefreshedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'LifecycleId'
        */
       lifecycleId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -235,21 +255,21 @@ export interface GraphProjection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicationId'
-       */
-      publicationId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'RecordCount'
        */
       recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StalenessSeconds'
+       *   display name: 'RepositoryAnchorId'
        */
-      stalenessSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StalenessScore'
+       */
+      stalenessScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

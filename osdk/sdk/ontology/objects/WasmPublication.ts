@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GraphProjection } from './GraphProjection.js';
+import type { PregelGraph } from './PregelGraph.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,38 @@ import type {
 
 export namespace WasmPublication {
   export type PropertyKeys =
-    | 'artifactName'
+    | 'artifactDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
-    | 'provenanceHash'
+    | 'ontologyVerificationState'
     | 'publicationId'
     | 'publishedAt'
+    | 'repositoryAnchorId'
+    | 'sourceCommit'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly backsProjections: GraphProjection.ObjectSet;
+    readonly compiledGraphs: PregelGraph.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactName'
+     *   display name: 'ArtifactDigest'
      */
-    readonly artifactName: $PropType['string'] | undefined;
+    readonly artifactDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +82,9 @@ export namespace WasmPublication {
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provenanceHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,6 +100,18 @@ export namespace WasmPublication {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCommit'
+     */
+    readonly sourceCommit: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -101,12 +121,6 @@ export namespace WasmPublication {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface WasmPublication extends $ObjectTypeDefinition {
     strictProps: WasmPublication.StrictProps;
     requiredProps: 'publicationId';
     apiName: 'WasmPublication';
-    description: 'A published WebAssembly module artifact used for Pregel HITL computation in the browser or edge runtime.';
+    description: 'A published WebAssembly artifact derived from Clojure source, with provenance and publication metadata.';
     displayName: 'WASM Publication';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface WasmPublication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      backsProjections: $ObjectMetadata.Link<GraphProjection, true>;
+      compiledGraphs: $ObjectMetadata.Link<PregelGraph, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'publicationId';
@@ -161,9 +175,15 @@ export interface WasmPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactName'
+       *   display name: 'ArtifactDigest'
        */
-      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +217,9 @@ export interface WasmPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceHash'
+       *   display name: 'OntologyVerificationState'
        */
-      provenanceHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +235,18 @@ export interface WasmPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCommit'
+       */
+      sourceCommit: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -224,12 +256,6 @@ export interface WasmPublication extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WasmPublication';
     status: 'ACTIVE';
