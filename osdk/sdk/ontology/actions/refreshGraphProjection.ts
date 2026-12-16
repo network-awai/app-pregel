@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace refreshGraphProjection {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,20 +41,26 @@ export namespace refreshGraphProjection {
       nullable: false;
       type: 'string';
     };
-    isStale: {
-      displayName: 'IsStale';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    lastRefreshedAt: {
+      displayName: 'LastRefreshedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
     lifecycleId: {
       displayName: 'LifecycleId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,23 +77,23 @@ export namespace refreshGraphProjection {
       nullable: false;
       type: 'string';
     };
-    publicationId: {
-      displayName: 'PublicationId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     recordCount: {
       displayName: 'RecordCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    stalenessSeconds: {
-      displayName: 'StalenessSeconds';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    stalenessScore: {
+      displayName: 'StalenessScore';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,9 +110,11 @@ export namespace refreshGraphProjection {
   };
 
   /**
-   * Triggers a refresh of the graph projection to incorporate the latest Pregel computation state.
+   * Triggers a refresh of the graph projection from the latest projector lifecycle output, updating record counts and staleness scores.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -109,21 +123,23 @@ export namespace refreshGraphProjection {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isStale?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastRefreshedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly lifecycleId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly projectionId: ActionParam.PrimitiveType<'string'>;
 
     readonly projectionName: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly recordCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly stalenessSeconds: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly stalenessScore: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +149,7 @@ export namespace refreshGraphProjection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers a refresh of the graph projection to incorporate the latest Pregel computation state.
+     * Triggers a refresh of the graph projection from the latest projector lifecycle output, updating record counts and staleness scores.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: refreshGraphProjection.Params,
@@ -148,31 +164,33 @@ export namespace refreshGraphProjection {
 }
 
 /**
- * Triggers a refresh of the graph projection to incorporate the latest Pregel computation state.
+ * Triggers a refresh of the graph projection from the latest projector lifecycle output, updating record counts and staleness scores.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isStale]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRefreshedAt]
  * @param {ActionParam.PrimitiveType<"string">} [lifecycleId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} projectionId
  * @param {ActionParam.PrimitiveType<"string">} projectionName
- * @param {ActionParam.PrimitiveType<"string">} [publicationId]
  * @param {ActionParam.PrimitiveType<"integer">} recordCount
- * @param {ActionParam.PrimitiveType<"integer">} stalenessSeconds
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} stalenessScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface refreshGraphProjection extends ActionDefinition<refreshGraphProjection.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'refreshGraphProjection';
-    description: 'Triggers a refresh of the graph projection to incorporate the latest Pregel computation state.';
+    description: 'Triggers a refresh of the graph projection from the latest projector lifecycle output, updating record counts and staleness scores.';
     displayName: 'Refresh Graph Projection';
     modifiedEntities: {
       GraphProjection: {

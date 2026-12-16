@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PregelGraph } from './PregelGraph.js';
 import type { GraphProjection } from './GraphProjection.js';
+import type { MurakumoNode } from './MurakumoNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +18,34 @@ import type {
 
 export namespace ProjectorLifecycle {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'checkpointInterval'
     | 'createdAt'
+    | 'currentPhase'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'graphId'
-    | 'isHealthy'
-    | 'lastCheckpoint'
+    | 'lastPhaseChangeAt'
     | 'lifecycleId'
-    | 'lifecycleState'
+    | 'nodeId'
+    | 'ontologyVerificationState'
     | 'projectorName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentGraph: $SingleLinkAccessor<PregelGraph>;
+    readonly executingNode: $SingleLinkAccessor<MurakumoNode>;
     readonly producedProjections: GraphProjection.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +58,12 @@ export namespace ProjectorLifecycle {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrentPhase'
+     */
+    readonly currentPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,21 +85,9 @@ export namespace ProjectorLifecycle {
     /**
      *   property status: active
      *
-     *   display name: 'GraphId'
+     *   display name: 'LastPhaseChangeAt'
      */
-    readonly graphId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsHealthy'
-     */
-    readonly isHealthy: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastCheckpoint'
-     */
-    readonly lastCheckpoint: $PropType['timestamp'] | undefined;
+    readonly lastPhaseChangeAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +97,27 @@ export namespace ProjectorLifecycle {
     /**
      *   property status: active
      *
-     *   display name: 'LifecycleState'
+     *   display name: 'NodeId'
      */
-    readonly lifecycleState: $PropType['string'] | undefined;
+    readonly nodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProjectorName'
      */
     readonly projectorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +160,7 @@ export interface ProjectorLifecycle extends $ObjectTypeDefinition {
     strictProps: ProjectorLifecycle.StrictProps;
     requiredProps: 'lifecycleId';
     apiName: 'ProjectorLifecycle';
-    description: 'Tracks the lifecycle state of a projector that materializes Pregel graph state into queryable views.';
+    description: 'Tracks the lifecycle state of a projector that materializes graph state into queryable projections.';
     displayName: 'Projector Lifecycle';
     icon: {
       type: 'blueprint';
@@ -155,19 +169,25 @@ export interface ProjectorLifecycle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentGraph: $ObjectMetadata.Link<PregelGraph, false>;
+      executingNode: $ObjectMetadata.Link<MurakumoNode, false>;
       producedProjections: $ObjectMetadata.Link<GraphProjection, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'lifecycleId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +200,12 @@ export interface ProjectorLifecycle extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrentPhase'
+       */
+      currentPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,21 +227,9 @@ export interface ProjectorLifecycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GraphId'
+       *   display name: 'LastPhaseChangeAt'
        */
-      graphId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsHealthy'
-       */
-      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastCheckpoint'
-       */
-      lastCheckpoint: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastPhaseChangeAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +239,27 @@ export interface ProjectorLifecycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LifecycleState'
+       *   display name: 'NodeId'
        */
-      lifecycleState: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProjectorName'
        */
       projectorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceProjectorLifecycle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     checkpointInterval: {
       displayName: 'CheckpointInterval';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace advanceProjectorLifecycle {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    currentPhase: {
+      displayName: 'CurrentPhase';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,20 +53,8 @@ export namespace advanceProjectorLifecycle {
       nullable: false;
       type: 'string';
     };
-    graphId: {
-      displayName: 'GraphId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isHealthy: {
-      displayName: 'IsHealthy';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastCheckpoint: {
-      displayName: 'LastCheckpoint';
+    lastPhaseChangeAt: {
+      displayName: 'LastPhaseChangeAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -65,16 +65,28 @@ export namespace advanceProjectorLifecycle {
       nullable: false;
       type: 'string';
     };
-    lifecycleState: {
-      displayName: 'LifecycleState';
+    nodeId: {
+      displayName: 'NodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     projectorName: {
       displayName: 'ProjectorName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +104,16 @@ export namespace advanceProjectorLifecycle {
   };
 
   /**
-   * Transitions the projector lifecycle to the next state (e.g., from initialized to running).
+   * Transitions the projector lifecycle to the next phase (INITIALIZING → RUNNING → PAUSED → DRAINING → TERMINATED).
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly checkpointInterval: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly currentPhase: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +121,17 @@ export namespace advanceProjectorLifecycle {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly graphId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly lastCheckpoint?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastPhaseChangeAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly lifecycleId: ActionParam.PrimitiveType<'string'>;
 
-    readonly lifecycleState: ActionParam.PrimitiveType<'string'>;
+    readonly nodeId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly projectorName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace advanceProjectorLifecycle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions the projector lifecycle to the next state (e.g., from initialized to running).
+     * Transitions the projector lifecycle to the next phase (INITIALIZING → RUNNING → PAUSED → DRAINING → TERMINATED).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceProjectorLifecycle.Params,
@@ -140,30 +156,32 @@ export namespace advanceProjectorLifecycle {
 }
 
 /**
- * Transitions the projector lifecycle to the next state (e.g., from initialized to running).
+ * Transitions the projector lifecycle to the next phase (INITIALIZING → RUNNING → PAUSED → DRAINING → TERMINATED).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} checkpointInterval
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} currentPhase
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [graphId]
- * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastCheckpoint]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastPhaseChangeAt]
  * @param {ActionParam.PrimitiveType<"string">} lifecycleId
- * @param {ActionParam.PrimitiveType<"string">} lifecycleState
+ * @param {ActionParam.PrimitiveType<"string">} [nodeId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} projectorName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface advanceProjectorLifecycle extends ActionDefinition<advanceProjectorLifecycle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceProjectorLifecycle';
-    description: 'Transitions the projector lifecycle to the next state (e.g., from initialized to running).';
+    description: 'Transitions the projector lifecycle to the next phase (INITIALIZING → RUNNING → PAUSED → DRAINING → TERMINATED).';
     displayName: 'Advance Projector Lifecycle';
     modifiedEntities: {
       ProjectorLifecycle: {

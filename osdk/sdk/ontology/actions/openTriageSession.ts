@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openTriageSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,23 +47,35 @@ export namespace openTriageSession {
       nullable: false;
       type: 'integer';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    openedAt: {
+      displayName: 'OpenedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     operatorId: {
       displayName: 'OperatorId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    projectionId: {
-      displayName: 'ProjectionId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    resolvedAt: {
-      displayName: 'ResolvedAt';
+    resolutionDigest: {
+      displayName: 'ResolutionDigest';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     sessionId: {
       displayName: 'SessionId';
@@ -70,12 +88,6 @@ export namespace openTriageSession {
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    startedAt: {
-      displayName: 'StartedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +104,11 @@ export namespace openTriageSession {
   };
 
   /**
-   * Creates a new human-in-the-loop triage session for reviewing graph computation results.
+   * Opens a new human-in-the-loop triage session for reviewing graph computation results.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +119,19 @@ export namespace openTriageSession {
 
     readonly itemsReviewed: ActionParam.PrimitiveType<'integer'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly openedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly operatorId: ActionParam.PrimitiveType<'string'>;
 
-    readonly projectionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly resolutionDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sessionId: ActionParam.PrimitiveType<'string'>;
 
     readonly sessionStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace openTriageSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new human-in-the-loop triage session for reviewing graph computation results.
+     * Opens a new human-in-the-loop triage session for reviewing graph computation results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openTriageSession.Params,
@@ -140,30 +156,32 @@ export namespace openTriageSession {
 }
 
 /**
- * Creates a new human-in-the-loop triage session for reviewing graph computation results.
+ * Opens a new human-in-the-loop triage session for reviewing graph computation results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"integer">} itemsReviewed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [openedAt]
  * @param {ActionParam.PrimitiveType<"string">} operatorId
- * @param {ActionParam.PrimitiveType<"string">} [projectionId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [resolutionDigest]
  * @param {ActionParam.PrimitiveType<"string">} sessionId
  * @param {ActionParam.PrimitiveType<"string">} sessionStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface openTriageSession extends ActionDefinition<openTriageSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openTriageSession';
-    description: 'Creates a new human-in-the-loop triage session for reviewing graph computation results.';
+    description: 'Opens a new human-in-the-loop triage session for reviewing graph computation results.';
     displayName: 'Open Triage Session';
     modifiedEntities: {
       TriageSession: {

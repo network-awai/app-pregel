@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activatePregelGraph {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    edgeCount: {
-      displayName: 'EdgeCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -56,20 +56,44 @@ export namespace activatePregelGraph {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastModified: {
-      displayName: 'LastModified';
+    lastActivatedAt: {
+      displayName: 'LastActivatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    nodeId: {
-      displayName: 'NodeId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    publicationId: {
+      displayName: 'PublicationId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionId: {
+      displayName: 'SessionId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    stageCount: {
+      displayName: 'StageCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,21 +107,15 @@ export namespace activatePregelGraph {
       nullable: false;
       type: 'string';
     };
-    vertexCount: {
-      displayName: 'VertexCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Activates a Pregel graph for distributed computation across the Murakumo network.
+   * Activates a Pregel graph, transitioning it to an active state and scheduling superstep execution across assigned Murakumo nodes.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly edgeCount: ActionParam.PrimitiveType<'integer'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,23 +127,29 @@ export namespace activatePregelGraph {
 
     readonly graphName: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastActivatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly nodeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publicationId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly stageCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vertexCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates a Pregel graph for distributed computation across the Murakumo network.
+     * Activates a Pregel graph, transitioning it to an active state and scheduling superstep execution across assigned Murakumo nodes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activatePregelGraph.Params,
@@ -140,30 +164,33 @@ export namespace activatePregelGraph {
 }
 
 /**
- * Activates a Pregel graph for distributed computation across the Murakumo network.
+ * Activates a Pregel graph, transitioning it to an active state and scheduling superstep execution across assigned Murakumo nodes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} edgeCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} graphId
  * @param {ActionParam.PrimitiveType<"string">} graphName
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
- * @param {ActionParam.PrimitiveType<"string">} [nodeId]
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [publicationId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sessionId]
+ * @param {ActionParam.PrimitiveType<"integer">} stageCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} vertexCount
  */
 export interface activatePregelGraph extends ActionDefinition<activatePregelGraph.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activatePregelGraph';
-    description: 'Activates a Pregel graph for distributed computation across the Murakumo network.';
+    description: 'Activates a Pregel graph, transitioning it to an active state and scheduling superstep execution across assigned Murakumo nodes.';
     displayName: 'Activate Pregel Graph';
     modifiedEntities: {
       PregelGraph: {

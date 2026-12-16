@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerMurakumoNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cpuCapacity: {
-      displayName: 'CpuCapacity';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capacityScore: {
+      displayName: 'CapacityScore';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -41,23 +47,17 @@ export namespace registerMurakumoNode {
       nullable: false;
       type: 'string';
     };
+    graphId: {
+      displayName: 'GraphId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     isOnline: {
       displayName: 'IsOnline';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastHeartbeat: {
-      displayName: 'LastHeartbeat';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    memoryCapacityMb: {
-      displayName: 'MemoryCapacityMb';
-      multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'boolean';
     };
     nodeId: {
       displayName: 'NodeId';
@@ -69,6 +69,24 @@ export namespace registerMurakumoNode {
       displayName: 'NodeName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,12 @@ export namespace registerMurakumoNode {
   };
 
   /**
-   * Registers a new compute node into the Murakumo distributed network.
+   * Registers a new compute node in the Murakumo cluster with capacity scoring and egress posture configuration.
    */
   export interface Params {
-    readonly cpuCapacity: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capacityScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +119,19 @@ export namespace registerMurakumoNode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOnline?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly graphId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly memoryCapacityMb: ActionParam.PrimitiveType<'integer'>;
+    readonly isOnline: ActionParam.PrimitiveType<'boolean'>;
 
     readonly nodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly nodeName: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerMurakumoNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new compute node into the Murakumo distributed network.
+     * Registers a new compute node in the Murakumo cluster with capacity scoring and egress posture configuration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerMurakumoNode.Params,
@@ -132,29 +156,32 @@ export namespace registerMurakumoNode {
 }
 
 /**
- * Registers a new compute node into the Murakumo distributed network.
+ * Registers a new compute node in the Murakumo cluster with capacity scoring and egress posture configuration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} cpuCapacity
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} capacityScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOnline]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeat]
- * @param {ActionParam.PrimitiveType<"integer">} memoryCapacityMb
+ * @param {ActionParam.PrimitiveType<"string">} [graphId]
+ * @param {ActionParam.PrimitiveType<"boolean">} isOnline
  * @param {ActionParam.PrimitiveType<"string">} nodeId
  * @param {ActionParam.PrimitiveType<"string">} nodeName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerMurakumoNode extends ActionDefinition<registerMurakumoNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerMurakumoNode';
-    description: 'Registers a new compute node into the Murakumo distributed network.';
+    description: 'Registers a new compute node in the Murakumo cluster with capacity scoring and egress posture configuration.';
     displayName: 'Register Murakumo Node';
     modifiedEntities: {
       MurakumoNode: {
